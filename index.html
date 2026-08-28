@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Bitcoin</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Chart.js via CDN: única dependência externa do projeto -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>₿ Dashboard Bitcoin</h1>
+      <p style="color: var(--cor-texto-fraco); margin-top: 0;">
+        Dados públicos da <a href="https://www.coingecko.com" target="_blank" rel="noopener" style="color: var(--cor-destaque);">CoinGecko</a>
+      </p>
+    </header>
+
+    <div class="card-preco">
+      <span id="preco-atual">Carregando...</span>
+      <span id="variacao-24h"></span>
+    </div>
+
+    <section class="grafico">
+      <h2>Últimos 7 dias</h2>
+      <div class="grafico-container">
+        <canvas id="chart-semanal"></canvas>
+      </div>
+      <div id="erro-semanal" class="estado-mensagem"></div>
+    </section>
+
+    <section class="grafico">
+      <h2>Último ano</h2>
+      <div class="grafico-container">
+        <canvas id="chart-anual"></canvas>
+      </div>
+      <div id="erro-anual" class="estado-mensagem"></div>
+    </section>
+
+    <section class="grafico">
+      <h2>Explorar período</h2>
+
+      <div class="seletor-periodo">
+        <button class="botao-periodo active" data-dias="7">7D</button>
+        <button class="botao-periodo" data-dias="30">30D</button>
+        <button class="botao-periodo" data-dias="90">90D</button>
+        <button class="botao-periodo" data-dias="365">1A</button>
+
+        <div class="intervalo-customizado">
+          <label>De <input type="date" id="input-data-de" /></label>
+          <label>Até <input type="date" id="input-data-ate" /></label>
+          <button id="botao-aplicar-intervalo">Aplicar</button>
+        </div>
+      </div>
+      <div id="erro-periodo-customizado" class="estado-mensagem"></div>
+
+      <div class="grafico-container">
+        <canvas id="chart-periodo"></canvas>
+      </div>
+      <div id="erro-periodo" class="estado-mensagem"></div>
+
+      <div class="tabela-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Referência</th>
+              <th>Data</th>
+              <th>Preço</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-historico-corpo"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      Feito com HTML, CSS e JavaScript puro + Chart.js. Sem backend, sem build tools.
+    </footer>
+  </div>
+
+  <!-- Ordem importa: cada arquivo depende do anterior estar carregado -->
+  <script src="js/api.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
